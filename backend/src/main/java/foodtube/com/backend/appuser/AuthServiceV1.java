@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-import java.util.Optional;
 import java.util.UUID;
 
 @Slf4j
@@ -92,10 +91,9 @@ public class AuthServiceV1 implements AuthService {
 
 	@Override
 	public Mono<UserDetails> findByUsername(String username) {
-		Optional<AppUser> user = userRepository.findByUsernameOrEmailIgnoreCase(username, username);
-		if (user.isPresent()) {
-			return Mono.just(user.get());
-		}
-		throw new UsernameNotFoundException("User not found with username: " + username);
+		return Mono.fromCallable(() -> userRepository.findByUsernameOrEmailIgnoreCase(username, username))
+				.subscribeOn(Schedulers.boundedElastic())
+				.flatMap(user -> Mono.justOrEmpty(user.map(UserDetails.class::cast)))
+				.switchIfEmpty(Mono.error(() -> new UsernameNotFoundException("User not found with username: " + username)));
 	}
 }
