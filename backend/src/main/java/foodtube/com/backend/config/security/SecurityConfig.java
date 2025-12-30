@@ -24,14 +24,14 @@ public class SecurityConfig {
 	@Bean
 	public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http) {
 		return http
-				.cors(ServerHttpSecurity.CorsSpec::disable)
+				.cors(Customizer.withDefaults())
 				.csrf(ServerHttpSecurity.CsrfSpec::disable)
 				.securityContextRepository(NoOpServerSecurityContextRepository.getInstance())
 				.authorizeExchange(auth -> auth
 						.pathMatchers("/actuator/**").permitAll()
 						.pathMatchers("/v3/api-docs", "/v3/api-docs/**").permitAll()
 						.pathMatchers("/swagger-ui/**", "/swagger-ui.html").permitAll()
-						.pathMatchers("/api/v*/auth/register", "/api/v*/auth/authenticate").permitAll()
+						.pathMatchers("/api/v*/auth/register", "/api/v*/auth/login").permitAll()
 						.anyExchange().authenticated()
 				)
 				.oauth2ResourceServer(oauth2 -> oauth2
@@ -47,6 +47,7 @@ public class SecurityConfig {
 				)
 				.build();
 	}
+
 
 
 	@Bean

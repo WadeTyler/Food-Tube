@@ -12,6 +12,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class AppProperties {
 
 	private final String environment;
+	private final String clientUrl;
 
 	public boolean isProd() {
 		return environment.equalsIgnoreCase("PRODUCTION");

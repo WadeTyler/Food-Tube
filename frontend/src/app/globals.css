@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ededed;
+  --background-secondary: #fff;
+  --foreground: #171717;
+  --foreground-secondary: #fff;
+  --accent: #d9993a;
+  --accent-foreground: #fff;
+  --secondary: #878996;
+  --secondary-foreground: #fff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --background-secondary: #171717;
+    --foreground: #ededed;
+    --foreground-secondary: #fff;
+    --accent: #d9993a;
+    --accent-foreground: #fff;
+    --secondary: #9da0b6;
+    --secondary-foreground: #fff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+hr {
+  @apply text-secondary;
+}
+
+.page-padding {
+  @apply px-4 py-8;
+}
+
+.button-1 {
+  @apply rounded-md bg-accent text-accent-foreground px-3 py-1 duration-300 hover:bg-accent/80 active:bg-accent/90
+  shadow-md text-center font-semibold;
+}
+
+.form-1 {
+  @apply container mx-auto bg-background-secondary shadow-xl p-4 rounded-md;
+}
+
+.form-title {
+  @apply text-accent font-semibold lg:text-3xl md:text-2xl text-xl text-center w-full mb-1;
+}
+
+.form-subtitle {
+  @apply text-secondary md:text-lg text-base tracking-wide text-center w-full mb-4;
+}
+
+.input-container {
+  @apply mb-2;
+}
+
+.input-label-1 {
+  @apply text-accent font-semibold;
+}
+
+.input-1 {
+  @apply w-full rounded-md border-secondary border hover:border-accent placeholder:text-secondary focus:border-accent outline-none focus:outline-none duration-300 px-3 py-1 hover:shadow-sm focus:shadow-lg;
+}
+
+
+.form-error-1 {
+  @apply text-red-600 text-sm italic;
+}
