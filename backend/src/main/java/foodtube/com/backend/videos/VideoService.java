@@ -21,6 +21,10 @@ import net.tylerwade.springbootvideostreaming.model.Range;
 import net.tylerwade.springbootvideostreaming.model.StreamContentRequest;
 import net.tylerwade.springbootvideostreaming.model.StreamedContent;
 import org.springframework.core.io.buffer.DataBufferUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
@@ -109,8 +113,19 @@ public class VideoService {
 	}
 
 	@Transactional
-	public Mono<List<Video>> getAllVideos() {
-		return Mono.just(videoRepository.findAll());
+	public Mono<Page<Video>> getAllVideos(int page, int size, String sort, String query) {
+		String[] sortSplit = sort.split(",", 2);
+		String sortBy = sortSplit[0];
+		Sort.Direction direction = Sort.Direction.fromString(sortSplit[1]);
+		Pageable pageable = PageRequest.of(page, size, direction, sortBy);
+
+		return Mono.fromCallable(() -> {
+
+			if (query != null && !query.isBlank()) {
+				return videoRepository.searchVideos(query, pageable);
+			}
+			return videoRepository.findAll(pageable);
+		}).subscribeOn(Schedulers.boundedElastic());
 	}
 
 	@Transactional

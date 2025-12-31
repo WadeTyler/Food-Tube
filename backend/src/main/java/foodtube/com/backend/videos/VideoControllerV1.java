@@ -11,20 +11,14 @@ import lombok.RequiredArgsConstructor;
 import net.tylerwade.springbootvideostreaming.model.Range;
 import net.tylerwade.springbootvideostreaming.model.StreamedContent;
 import org.springframework.core.io.buffer.DataBuffer;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -47,11 +41,15 @@ public class VideoControllerV1 {
 
 	@GetMapping
 	@ResponseStatus(HttpStatus.OK)
-	public Mono<List<VideoDTO>> getAllVideos() {
-		return videoService.getAllVideos()
-				.map(videos -> videos.stream()
-						.map(VideoDTO::from)
-						.toList());
+	public Mono<Page<VideoDTO>> getAllVideos(@RequestParam(defaultValue = "0") int page,
+											 @RequestParam(defaultValue = "25") int size,
+											 @RequestParam(defaultValue = "createdAt,desc") String sort,
+											 @RequestParam(defaultValue = "") String query) {
+		return videoService.getAllVideos(page, size, sort, query)
+				.map(videoPage -> new PageImpl<>(
+						videoPage.stream().map(VideoDTO::from).toList(),
+						videoPage.getPageable(),
+						videoPage.getTotalElements()));
 	}
 
 	@GetMapping("/{videoId}")
