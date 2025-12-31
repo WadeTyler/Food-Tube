@@ -13,6 +13,9 @@ public record VideoDTO(
 		String description,
 		String thumbnailUrl,
 		String fileKey,
+		Long likes,
+		Long comments,
+		Long views,
 		LocalDateTime createdAt
 ) {
 
@@ -24,6 +27,9 @@ public record VideoDTO(
 				video.getDescription(),
 				video.getThumbnailUrl(),
 				video.getFileKey(),
+				video.getLikes(),
+				video.getComments(),
+				video.getViews(),
 				video.getCreatedAt());
 	}
 

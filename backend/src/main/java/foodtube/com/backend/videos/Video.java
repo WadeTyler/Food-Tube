@@ -48,6 +48,12 @@ public class Video {
 	@Column(nullable = false)
 	private String fileKey;
 
+	private Long likes;
+
+	private Long comments;
+
+	private Long views;
+
 	@CreatedDate
 	private LocalDateTime createdAt;
 
